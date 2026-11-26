@@ -144,3 +144,23 @@ export const expandedPages = {
     intro: "Some things deserve their own little page.",
   },
 };
+
+export const journey = {
+  title: "Milestones & Memories",
+  intro: "A timeline of moments, milestones and memories worth keeping.",
+  items: [
+    { date: "[Add a date]", title: "[A first memorable moment]", text: "[Write a few lines about this moment.]" },
+    { date: "[Add a date]", title: "[A milestone]", text: "[What happened, and why it matters.]" },
+    { date: "[Add a date]", title: "[A moment to remember]", text: "[Add a small detail that brings the memory back.]" },
+  ],
+};
+
+export const notes = {
+  title: "Quotes & Notes",
+  intro: "Little reminders, meaningful words and notes worth saving.",
+  items: [
+    { heading: "[A quote she loves]", body: "[Add the quote and, if you like, why it matters to her.]" },
+    { heading: "[A reminder for a difficult day]", body: "[Write a kind, encouraging note in your own words.]" },
+    { heading: "[A thought to keep]", body: "[Add a short note or a meaningful line.]" },
+  ],
+};
