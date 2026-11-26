@@ -148,3 +148,27 @@
 }
 @layer base {
 }
+
+/* Calm Mode keeps the same colours and layout while reducing decorative motion. */
+.calm-mode html,
+.calm-mode {
+  scroll-behavior: auto !important;
+}
+.calm-mode .orbit-ring,
+.calm-mode .orbit-counter,
+.calm-mode .core-star,
+.calm-mode .rise {
+  animation: none !important;
+}
+.calm-mode .core-star {
+  box-shadow: none !important;
+}
+.calm-mode canvas {
+  opacity: 0.22;
+}
+.calm-mode *,
+.calm-mode *::before,
+.calm-mode *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
