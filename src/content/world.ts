@@ -13,11 +13,11 @@ export const site = {
 
 export const story = {
   title: "Her Story",
-  intro: "[Write a few lines about who Gayatri is — in her own words, or as someone who appreciates her.]",
+  intro: "Gayatri is my best friend — someone who genuinely cares and gives me her attention. [Add a few more lines about her in your own words.]",
   facts: [
     { label: "Hometown", value: "[Add a hometown]" },
     { label: "Currently", value: "[What is she up to these days?]" },
-    { label: "Known for", value: "[Something people appreciate about her]" },
+    { label: "To me", value: "My best friend" },
   ],
 };
 
@@ -91,7 +91,7 @@ export const funZone = {
 export const note = {
   title: "A Little Note",
   heading: "Keep being you.",
-  body: "[Write a warm, respectful note of appreciation here. Keep it simple and sincere.]",
+  body: "Gayatri, thank you for being my best friend. Thank you for caring, and for the attention you give me — it means more than I usually say. I value our friendship deeply, and I hope it stays with us for life.",
   signature: "— [Your name]",
 };
 

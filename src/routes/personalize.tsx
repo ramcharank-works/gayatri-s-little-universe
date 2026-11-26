@@ -17,7 +17,7 @@ const steps = [
   { t: "Add your photos", d: "Put images into the public/images folder (e.g. public/images/beach.jpg). Then in the memories list, add image: \"/images/beach.jpg\" to a memory." },
   { t: "Add or remove items", d: "Lists like Little Things, Favourites and Fun Zone messages are simple arrays. Copy a line to add one; delete a line to remove one." },
   { t: "Rename planets", d: "The planets list at the bottom of world.ts controls the six planets — change label and hint to rename them." },
-  { t: "Sign the note", d: "Edit note.body and note.signature for the closing chapter." },
+  { t: "Sign the note", d: "The closing \"Keep being you.\" note is in src/content/world.ts inside the note section. Change note.body to rewrite the message, note.heading for the big title, and note.signature to add your name." },
   { t: "Change colours & fonts", d: "Colours and glow live in src/styles.css under :root (e.g. --lilac, --glow, --background). Fonts are loaded in src/routes/__root.tsx." },
 ];
 
