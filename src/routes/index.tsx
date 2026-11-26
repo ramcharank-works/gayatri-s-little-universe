@@ -36,6 +36,16 @@ function Index() {
 
         <Universe />
 
+        <section aria-labelledby="more-chapters" className="mx-auto max-w-5xl px-5 pb-16">
+          <p className="text-center text-xs tracking-[0.35em] text-lilac/80 uppercase">More to explore</p>
+          <h2 id="more-chapters" className="mt-3 text-center font-display text-3xl md:text-4xl">Little corners of her universe</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <a href="/journey" className="glass p-6 transition-transform hover:-translate-y-1"><span className="text-lilac">✧ 06</span><h3 className="mt-3 font-display text-2xl">Milestones</h3><p className="mt-2 text-sm text-muted-foreground">A timeline of moments worth keeping.</p></a>
+            <a href="/notes" className="glass p-6 transition-transform hover:-translate-y-1"><span className="text-lilac">✧ 07</span><h3 className="mt-3 font-display text-2xl">Quotes & Notes</h3><p className="mt-2 text-sm text-muted-foreground">Little reminders and meaningful words.</p></a>
+            <a href="/gallery" className="glass p-6 transition-transform hover:-translate-y-1"><span className="text-lilac">✧ 08</span><h3 className="mt-3 font-display text-2xl">Photo Journal</h3><p className="mt-2 text-sm text-muted-foreground">A gallery for photographs and stories.</p></a>
+          </div>
+        </section>
+
         <Chapter id="story" index="01" title={story.title}>
           <p className="max-w-2xl font-display text-2xl leading-relaxed md:text-3xl"><Placeholder text={story.intro} /></p>
           <dl className="mt-10 grid gap-4 sm:grid-cols-3">
