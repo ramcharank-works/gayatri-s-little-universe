@@ -110,3 +110,37 @@ export const chapters = [
   { id: "fun", label: "Fun Zone" },
   { id: "note", label: "Note" },
 ];
+
+/**
+ * Copy used by the expanded chapter pages. Keep personal details as placeholders
+ * until they are supplied; do not invent facts about Gayatri.
+ */
+export const expandedPages = {
+  about: {
+    intro: "Every universe has a story. This is the beginning of hers.",
+    extraHeading: "How her story unfolds",
+    extraBody: "[Add how you became friends, a few moments that brought you closer, and what makes her story special.]",
+  },
+  personality: {
+    intro: "A person is made of a thousand little details. Here are a few worth noticing.",
+    traitsHeading: "The qualities that stand out",
+    traits: ["[A quality you admire]", "[Something she is naturally good at]", "[A way she supports people]", "[Something that makes her unique]"],
+  },
+  favourites: {
+    intro: "A small collection of songs, stories, colours, places and other things she loves.",
+    extraNote: "[Add more categories or a short note explaining why a favourite matters to her.]",
+  },
+  dreams: {
+    extraNote: "[Add a few words about how you will cheer her on as she works towards these goals.]",
+  },
+  memories: {
+    intro: "Moments worth keeping close.",
+    emptyPhotoLabel: "A photo will live here",
+  },
+  play: {
+    intro: "A few tiny surprises are waiting. Tap around and see what you discover.",
+  },
+  letter: {
+    intro: "Some things deserve their own little page.",
+  },
+};
