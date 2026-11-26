@@ -7,7 +7,7 @@ type ChapterPageProps = {
   intro: string;
   children: ReactNode;
   previous?: { to: "/" | "/about" | "/personality" | "/favourites" | "/dreams" | "/memories" | "/journey" | "/notes" | "/gallery" | "/play" | "/letter"; label: string };
-  next?: { to: "/" | "/about" | "/personality" | "/favourites" | "/dreams" | "/memories" | "/play" | "/letter"; label: string };
+  next?: { to: "/" | "/about" | "/personality" | "/favourites" | "/dreams" | "/memories" | "/journey" | "/notes" | "/gallery" | "/play" | "/letter"; label: string };
 };
 
 export function ChapterPage({ number, title, intro, children, previous, next }: ChapterPageProps) {
