@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { planets } from "@/content/world";
 
-const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+const destinations: Record<string, string> = { story: "/about", "little-things": "/personality", dreams: "/dreams", favourites: "/favourites", memories: "/memories", note: "/letter" };
 const sizes = ["h-14 w-14", "h-11 w-11", "h-16 w-16", "h-12 w-12", "h-14 w-14", "h-10 w-10"];
 const tints = ["from-lilac to-glow", "from-glow to-accent", "from-lilac to-secondary", "from-primary to-glow", "from-lilac to-accent", "from-primary to-lilac"];
 
@@ -33,12 +33,13 @@ export function Universe() {
                 <div className="absolute left-1/2" style={{ top: `${50 - radius}%`, transform: "translate(-50%,-50%)" }}>
                   <div className="orbit-counter" style={{ ["--dur" as string]: `${dur}s` }}>
                     <div style={{ rotate: `${-angle}deg` }}>
-                      <button type="button" onClick={() => go(p.id)} onMouseEnter={() => setHover(p.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(p.id)} onBlur={() => setHover(null)}
-                        aria-label={`${p.label} — ${p.hint}. Go to chapter`}
+                      <a onMouseLeave={() => setHover(null)} onFocus={() => setHover(p.id)} onBlur={() => setHover(null)}
+                        aria-label={`${p.label} — ${p.hint}. Open chapter`}
+                        href={destinations[p.id] ?? "/"}
                         className="group flex flex-col items-center gap-2 rounded-full">
                         <span className={`block rounded-full bg-gradient-to-br ${tints[i]} ${sizes[i]} shadow-[var(--shadow-glow)] transition-transform duration-300 group-hover:scale-125 group-focus-visible:scale-125`} />
                         <span className="whitespace-nowrap rounded-full bg-background/70 px-2 py-0.5 text-xs text-foreground">{p.label}</span>
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -52,12 +53,12 @@ export function Universe() {
       <ul className="mt-10 grid grid-cols-2 gap-4 md:hidden">
         {planets.map((p, i) => (
           <li key={p.id}>
-            <button type="button" onClick={() => go(p.id)} aria-label={`${p.label} — ${p.hint}. Go to chapter`}
+            <a href={destinations[p.id] ?? "/"} aria-label={`${p.label} — ${p.hint}. Open chapter`}
               className="glass flex w-full flex-col items-center gap-3 p-5 text-center transition-colors hover:bg-accent focus-visible:rounded-2xl">
               <span className={`block h-10 w-10 rounded-full bg-gradient-to-br ${tints[i]} glow`} />
               <span className="font-display text-xl">{p.label}</span>
               <span className="text-xs text-muted-foreground">{p.hint}</span>
-            </button>
+            </a>
           </li>
         ))}
       </ul>
