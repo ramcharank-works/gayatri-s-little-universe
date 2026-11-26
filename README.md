@@ -27,3 +27,9 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Personalizing Her World 2.0
+- **Words:** edit `src/content/world.ts` — replace every `[placeholder]`.
+- **Photos:** drop files into `public/images/` and set `image: "/images/name.jpg"` on a memory.
+- **Colours:** tweak `--lilac`, `--glow`, `--background` in `src/styles.css`.
+- An in-app guide lives at `/personalize`.

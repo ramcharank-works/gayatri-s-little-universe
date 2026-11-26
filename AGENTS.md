@@ -28,3 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- All editable site copy lives in src/content/world.ts; components only read from it (so the owner can personalize in one place).
