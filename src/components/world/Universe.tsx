@@ -33,7 +33,7 @@ export function Universe() {
                 <div className="absolute left-1/2" style={{ top: `${50 - radius}%`, transform: "translate(-50%,-50%)" }}>
                   <div className="orbit-counter" style={{ ["--dur" as string]: `${dur}s` }}>
                     <div style={{ rotate: `${-angle}deg` }}>
-                      <a onMouseLeave={() => setHover(null)} onFocus={() => setHover(p.id)} onBlur={() => setHover(null)}
+                      <a onMouseEnter={() => setHover(p.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(p.id)} onBlur={() => setHover(null)}
                         aria-label={`${p.label} — ${p.hint}. Open chapter`}
                         href={destinations[p.id] ?? "/"}
                         className="group flex flex-col items-center gap-2 rounded-full">
