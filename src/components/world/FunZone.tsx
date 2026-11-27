@@ -4,13 +4,13 @@ import { Chapter, Placeholder } from "./Chapter";
 
 const spots = [[10, 20], [30, 65], [48, 25], [62, 70], [78, 35], [88, 75], [20, 85]];
 
-export function FunZone() {
+export function FunZone({ embedded = true }: { embedded?: boolean }) {
   const [msg, setMsg] = useState<string | null>(null);
   const [found, setFound] = useState<Set<number>>(new Set());
   const [open, setOpen] = useState<number | null>(null);
   const [sparks, setSparks] = useState(0);
-  return (
-    <Chapter id="fun" index="06" title={funZone.title} intro={funZone.intro}>
+  const content = (
+    <>
       <div className="glass relative h-72 overflow-hidden md:h-80">
         {funZone.starMessages.map((m, i) => {
           const [x, y] = spots[i % spots.length]!;
@@ -48,6 +48,7 @@ export function FunZone() {
         </button>
         <p aria-live="polite" className="text-sm text-muted-foreground">{sparks === 0 ? "Go on, tap it." : `${sparks} sparkle${sparks > 1 ? "s" : ""} sent into her world.`}</p>
       </div>
-    </Chapter>
+    </>
   );
+  return embedded ? <Chapter id="fun" index="06" title={funZone.title} intro={funZone.intro}>{content}</Chapter> : content;
 }
