@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Starfield } from "@/components/world/Starfield";
-import { TopNav } from "@/components/world/TopNav";
 import { Universe } from "@/components/world/Universe";
 import { FunZone } from "@/components/world/FunZone";
 import { Chapter, Placeholder } from "@/components/world/Chapter";
@@ -21,7 +20,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div id="top">
-      <TopNav />
       <main>
         <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 text-center">
           <Starfield />
