@@ -149,26 +149,21 @@
 @layer base {
 }
 
-/* Calm Mode keeps the same colours and layout while reducing decorative motion. */
-.calm-mode html,
-.calm-mode {
-  scroll-behavior: auto !important;
-}
-.calm-mode .orbit-ring,
-.calm-mode .orbit-counter,
-.calm-mode .core-star,
-.calm-mode .rise {
-  animation: none !important;
-}
-.calm-mode .core-star {
-  box-shadow: none !important;
-}
-.calm-mode canvas {
-  opacity: 0.22;
-}
-.calm-mode *,
-.calm-mode *::before,
-.calm-mode *::after {
-  scroll-behavior: auto !important;
-  transition-duration: 0.01ms !important;
-}
+
+/* Full-width chapter atmosphere uses the existing midnight/lilac palette. */
+.chapter-page { background-image: radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--glow) 8%, transparent), transparent 55%); }
+.chapter-menu { left: auto; right: 0; top: 0; width: min(100%, 380px); height: 100svh; max-height: 100svh; overflow-y: auto; transform: none; border-radius: 0; align-content: start; padding-top: 3rem; }
+.photo-viewer { width: 100%; max-width: 100%; height: 100svh; max-height: 100svh; border-radius: 0; overflow-y: auto; align-content: center; }
+.hero-entrance { min-height: calc(100svh - 40px); }
+.hero-name { font-size: 5rem; }
+@media (min-width: 640px) { .hero-name { font-size: 7rem; } }
+@media (min-width: 768px) { .hero-name { font-size: 10rem; } }
+.placeholder-frame { background: linear-gradient(135deg, var(--secondary), var(--accent)); }
+.goal-field { background-image: radial-gradient(ellipse at center, color-mix(in oklab, var(--glow) 12%, transparent), transparent 65%); }
+.shooting-star { position: absolute; top: 25%; left: -20%; width: 100px; height: 2px; background: linear-gradient(90deg, transparent, var(--lilac)); animation: shoot 1.2s ease-out forwards; }
+@keyframes shoot { to { transform: translate(650px, 140px); opacity: 0; } }
+.calm-mode { scroll-behavior: auto !important; }
+.calm-mode .orbit-ring, .calm-mode .orbit-counter, .calm-mode .core-star { animation-play-state: paused !important; }
+.calm-mode .rise { animation: none !important; }
+.calm-mode .shooting-star { display: none; }
+.calm-mode *, .calm-mode *::before, .calm-mode *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }

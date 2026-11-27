@@ -9,6 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        celestial: "rounded-full border border-lilac/40 bg-background/30 text-foreground hover:bg-accent hover:border-lilac/70",
+        star: "rounded-full bg-transparent text-lilac text-glow hover:scale-110 hover:bg-accent/30",
+        tile: "h-auto whitespace-normal rounded-lg border border-border bg-card text-left hover:bg-accent",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

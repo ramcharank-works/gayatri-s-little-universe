@@ -1,23 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Shuffle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ChapterPage } from "@/components/world/ChapterPage";
 import { Placeholder } from "@/components/world/Chapter";
-import { notes } from "@/content/world";
-
-export const Route = createFileRoute("/notes")({
-  head: () => ({ meta: [{ title: "Quotes & Notes — Gayatri's Little Universe" }, { name: "description", content: "Little reminders and notes worth saving." }] }),
-  component: NotesPage,
-});
-
+import { notes, ui, chapterHead } from "@/content";
+export const Route = createFileRoute("/notes")({ head: () => chapterHead(notes.title, notes.intro), component: NotesPage });
 function NotesPage() {
   const [active, setActive] = useState(0);
-  const item = notes.items[active];
-  return (
-    <ChapterPage number="07" title={notes.title} intro={notes.intro} previous={{ to: "/journey", label: "Milestones" }} next={{ to: "/play", label: "Fun Zone" }}>
-      <div className="grid gap-4 md:grid-cols-3">
-        {notes.items.map((note, i) => <button type="button" key={i} onClick={() => setActive(i)} aria-pressed={active === i} className={`glass p-6 text-left transition-all hover:-translate-y-1 ${active === i ? "border-lilac/70 bg-accent" : ""}`}><span className="text-xs tracking-widest text-lilac uppercase">Note 0{i + 1}</span><h2 className="mt-3 font-display text-2xl"><Placeholder text={note.heading} /></h2></button>)}
-      </div>
-      {item && <article aria-live="polite" className="glass mt-6 p-8 md:p-10"><p className="text-xs tracking-[0.3em] text-lilac uppercase">A little reminder</p><p className="mt-5 font-display text-2xl leading-relaxed md:text-3xl"><Placeholder text={item.body} /></p></article>}
-    </ChapterPage>
-  );
+  const current = notes.items[active];
+  return <ChapterPage to="/notes" title={notes.title} intro={notes.intro}>
+    <div className="grid gap-4 sm:grid-cols-3">{notes.items.map((n, i) => <Button key={i} variant={active === i ? "default" : "tile"} aria-pressed={i === active} onClick={() => setActive(i)} className="h-auto min-h-28 whitespace-normal p-6 text-left font-display text-2xl font-normal"><Placeholder text={n.heading} /></Button>)}</div>
+    {current && <blockquote aria-live="polite" className="my-12 border-l border-lilac/50 py-4 pl-8"><p className="text-xs tracking-widest text-lilac uppercase">{ui.notesLabel}</p><p className="mt-5 font-display text-3xl leading-relaxed md:text-4xl"><Placeholder text={current.body} /></p></blockquote>}
+    <Button variant="celestial" disabled={notes.items.length < 2} onClick={() => setActive((a) => (a + 1 + Math.floor(Math.random() * (notes.items.length - 1))) % notes.items.length)}><Shuffle />{ui.random}</Button>
+  </ChapterPage>;
 }

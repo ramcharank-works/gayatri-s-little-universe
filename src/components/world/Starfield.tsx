@@ -1,14 +1,16 @@
 import { useEffect, useRef } from "react";
+import { useMotion } from "./Motion";
 
 export function Starfield({ className = "" }: { className?: string }) {
+  const { calm } = useMotion();
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
     const ctx = c.getContext("2d");
     if (!ctx) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const color = getComputedStyle(document.documentElement).getPropertyValue("--lilac").trim() || "white";
+    const reduce = calm;
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--lilac").trim();
     let w = 0, h = 0, raf = 0;
     let stars: { x: number; y: number; r: number; p: number; s: number }[] = [];
     const resize = () => {
@@ -35,6 +37,6 @@ export function Starfield({ className = "" }: { className?: string }) {
     const onR = () => { resize(); if (reduce) draw(); };
     window.addEventListener("resize", onR);
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", onR); };
-  }, []);
+  }, [calm]);
   return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} />;
 }

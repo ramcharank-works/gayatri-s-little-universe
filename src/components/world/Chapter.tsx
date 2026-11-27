@@ -12,6 +12,8 @@ export function Chapter({ id, index, title, intro, children }: { id: string; ind
 }
 
 export function Placeholder({ text, className = "" }: { text: string; className?: string }) {
-  const isPh = /^\[.*\]$|^— \[.*\]$/.test(text.trim());
-  return <span className={`${isPh ? "italic text-lilac/70" : ""} ${className}`} title={isPh ? "Editable placeholder — change it in src/content/world.ts" : undefined}>{text}</span>;
+  return <span className={className}>{text.split(/(\[[^\]]*\])/g).map((part, i) =>
+    part.startsWith("[") && part.endsWith("]")
+      ? <span key={i} className="italic text-lilac" title="Editable placeholder — see Personalize">{part}</span>
+      : <span key={i}>{part}</span>)}</span>;
 }
