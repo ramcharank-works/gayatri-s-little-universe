@@ -1,16 +1,54 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { planets, visibleChapters, ui } from "@/content";
+import { chapters, planets, visibleChapters, ui } from "@/content";
 
 const sizes = ["h-14 w-14", "h-11 w-11", "h-16 w-16", "h-12 w-12", "h-14 w-14", "h-10 w-10"];
 const tints = ["from-lilac to-glow", "from-glow to-accent", "from-lilac to-secondary", "from-primary to-glow", "from-lilac to-accent", "from-primary to-lilac"];
 
 export function Universe() {
   const [hover, setHover] = useState<string | null>(null);
+  const [visited, setVisited] = useState<string[]>([]);
+  const [reveal, setReveal] = useState(false);
+  useEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem("her-world-explored-chapters") || "[]");
+      if (Array.isArray(saved)) setVisited(saved.filter((item): item is string => typeof item === "string"));
+    } catch {
+      setVisited([]);
+    }
+  }, []);
+  const explored = chapters.filter((chapter) => visited.includes(chapter.to)).length;
+  const complete = explored === chapters.length;
   const current = planets.find((p) => p.id === hover);
   return (
     <section id="universe" aria-labelledby="universe-title" className="relative mx-auto max-w-6xl scroll-mt-16 px-5 py-24">
       <h2 id="universe-title" className="text-center font-display text-4xl font-light md:text-5xl">{ui.universe}</h2>
+      <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-lilac/20 bg-card/50 p-4 text-center backdrop-blur-sm">
+        <div className="flex items-center justify-center gap-2 text-xs tracking-[0.25em] text-lilac uppercase">
+          <span aria-hidden>✧</span> Universe passport <span aria-hidden>✧</span>
+        </div>
+        <div className="mt-3 flex items-baseline justify-center gap-2">
+          <span className="font-display text-3xl text-glow tabular-nums">{explored}</span>
+          <span className="text-sm text-muted-foreground">of {chapters.length} chapters explored</span>
+        </div>
+        <div className="mx-auto mt-3 h-1.5 max-w-sm overflow-hidden rounded-full bg-secondary">
+          <div className="h-full rounded-full bg-gradient-to-r from-glow to-lilac transition-[width] duration-700 ease-out" style={{ width: `${(explored / chapters.length) * 100}%` }} />
+        </div>
+        <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Chapter exploration stamps">
+          {chapters.map((chapter, index) => (
+            <span key={chapter.to} title={`${chapter.label}: ${visited.includes(chapter.to) ? "explored" : "not explored yet"}`} aria-label={`${chapter.label}: ${visited.includes(chapter.to) ? "explored" : "not explored"}`} className={`flex h-8 w-8 items-center justify-center rounded-full border text-xs transition-all duration-500 ${visited.includes(chapter.to) ? "border-lilac/60 bg-lilac/15 text-lilac shadow-[0_0_14px_hsl(var(--glow)/.25)]" : "border-border/70 text-muted-foreground/40"}`}>
+              {visited.includes(chapter.to) ? "✦" : String(index + 1).padStart(2, "0")}
+            </span>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">{complete ? "Every corner explored. A little surprise is waiting." : "Every chapter you visit adds a star to your passport."}</p>
+        {complete && <div className="mt-3">
+          <button type="button" onClick={() => setReveal((value) => !value)} aria-expanded={reveal} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-lilac/50 px-5 py-2 text-xs tracking-[0.2em] text-lilac uppercase transition-all hover:bg-accent">
+            <span aria-hidden>✧</span> {reveal ? "Close your surprise" : "Reveal the hidden star"} <span aria-hidden>✧</span>
+          </button>
+          {reveal && <p className="mx-auto mt-4 max-w-md font-display text-xl leading-relaxed text-glow">You found every little corner of this universe. The best part is that every visit can reveal something new. ✨</p>}
+        </div>}
+      </div>
       
 
       {/* Desktop orbit */}
@@ -38,7 +76,7 @@ export function Universe() {
                         to={p.to}
                         className="pointer-events-auto group flex flex-col items-center gap-2 rounded-full">
                         <span className={`block rounded-full bg-gradient-to-br ${tints[i]} ${sizes[i]} shadow-[var(--shadow-glow)] transition-transform duration-300 group-hover:scale-125 group-focus-visible:scale-125`} />
-                        <span className="whitespace-nowrap rounded-full bg-background/70 px-2 py-0.5 text-xs text-foreground">{p.label}</span>
+                        <span className="whitespace-nowrap rounded-full bg-background/70 px-2 py-0.5 text-xs text-foreground">{p.label}{visited.includes(p.to) ? " ✦" : ""}</span>
                       </Link>
                     </div>
                   </div>
@@ -56,7 +94,7 @@ export function Universe() {
             <Link to={p.to} aria-label={`${p.label} — ${p.hint}. Open chapter`}
               className="glass flex w-full flex-col items-center gap-3 p-5 text-center transition-colors hover:bg-accent focus-visible:rounded-2xl">
               <span className={`block h-10 w-10 rounded-full bg-gradient-to-br ${tints[i]} glow`} />
-              <span className="font-display text-xl">{p.label}</span>
+              <span className="font-display text-xl">{p.label}{visited.includes(p.to) ? " ✦" : ""}</span>
               <span className="text-xs text-muted-foreground">{p.hint}</span>
             </Link>
           </li>
