@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,16 @@ export function ChapterPage({ to, title, intro, children }: { to: ChapterPath; t
   const visible = visibleChapters();
   const number = visible.findIndex((c) => c.to === to) + 1;
   const { previous, next } = chapterNeighbours(to);
+  useEffect(() => {
+    try {
+      const key = "her-world-explored-chapters";
+      const saved: unknown = JSON.parse(localStorage.getItem(key) || "[]");
+      const visited = Array.isArray(saved) ? saved.filter((item): item is string => typeof item === "string") : [];
+      if (!visited.includes(to)) localStorage.setItem(key, JSON.stringify([...visited, to]));
+    } catch {
+      // Exploration progress is optional; the chapters remain fully usable without storage.
+    }
+  }, [to]);
   return <main id="top" className="chapter-page min-h-screen px-5 pt-28 pb-20">
     <div className="mx-auto max-w-5xl">
       <Button asChild variant="link" className="px-0"><Link to="/"><ArrowLeft />{ui.back}</Link></Button>
