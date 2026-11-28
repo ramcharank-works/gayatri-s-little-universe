@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -123,12 +124,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { pathname } = useLocation();
 
   return (
     <QueryClientProvider client={queryClient}>
       <MotionProvider>
         <TopNav />
-        <Outlet />
+        <div key={pathname} className="page-transition"><Outlet /></div>
       </MotionProvider>
     </QueryClientProvider>
   );
