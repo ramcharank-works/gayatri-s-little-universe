@@ -137,6 +137,10 @@
 @keyframes counter { to { transform: rotate(-360deg); } }
 @keyframes pulse-star { 50% { transform: scale(1.08); box-shadow: 0 0 90px 20px color-mix(in oklab, var(--glow) 55%, transparent); } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes page-enter { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes star-found { 0% { transform: translate(-50%, -50%) scale(1); } 45% { transform: translate(-50%, -50%) scale(1.55); text-shadow: 0 0 24px var(--glow); } 100% { transform: translate(-50%, -50%) scale(1); } }
+.page-transition { min-height: 100svh; animation: page-enter 620ms cubic-bezier(.2,.75,.25,1) both; }
+.star-found { animation: star-found 520ms ease-out; }
 .orbit-ring { animation: orbit var(--dur, 60s) linear infinite; }
 .orbit-counter { animation: counter var(--dur, 60s) linear infinite; }
 .orbit-paused .orbit-ring, .orbit-paused .orbit-counter { animation-play-state: paused; }
@@ -164,6 +168,6 @@
 @keyframes shoot { to { transform: translate(650px, 140px); opacity: 0; } }
 .calm-mode { scroll-behavior: auto !important; }
 .calm-mode .orbit-ring, .calm-mode .orbit-counter, .calm-mode .core-star { animation-play-state: paused !important; }
-.calm-mode .rise { animation: none !important; }
+.calm-mode .rise, .calm-mode .page-transition, .calm-mode .star-found { animation: none !important; }
 .calm-mode .shooting-star { display: none; }
 .calm-mode *, .calm-mode *::before, .calm-mode *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
