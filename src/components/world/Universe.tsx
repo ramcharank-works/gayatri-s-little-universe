@@ -26,6 +26,11 @@ export function Universe() {
     const angle = (360 / planets.length) * index * (Math.PI / 180);
     return { to: planet.to, x: 50 + radius * Math.sin(angle), y: 50 - radius * Math.cos(angle) };
   });
+  const mobilePoints = planets.map((planet, index) => ({
+    to: planet.to,
+    x: 25 + index * 50,
+    y: index % 2 === 0 ? 66 : 25,
+  }));
   return (
     <section id="universe" aria-labelledby="universe-title" data-galaxy-stage={stage} className="relative mx-auto max-w-6xl scroll-mt-16 overflow-hidden px-5 py-24">
       <div className={`living-galaxy-atmosphere galaxy-stage-${stage}`} aria-hidden="true" />
@@ -106,7 +111,17 @@ export function Universe() {
       </div>
 
       {/* Mobile constellation */}
-      <ul className="relative z-10 mt-10 grid grid-cols-2 gap-4 md:hidden">
+      <div className="relative z-10 mx-auto mt-8 max-w-sm md:hidden" aria-hidden="true">
+        <svg viewBox="0 0 300 92" className="h-auto w-full overflow-visible">
+          {mobilePoints.slice(0, -1).map((point, index) => {
+            const next = mobilePoints[index + 1];
+            const connected = visited.includes(point.to) && visited.includes(next.to);
+            return <line key={`mobile-edge-${point.to}`} x1={point.x} y1={point.y} x2={next.x} y2={next.y} className={connected ? "mobile-constellation-line is-connected" : "mobile-constellation-line"} />;
+          })}
+          {mobilePoints.map((point) => <circle key={`mobile-node-${point.to}`} cx={point.x} cy={point.y} r={visited.includes(point.to) ? 4 : 2.6} className={visited.includes(point.to) ? "mobile-constellation-node is-lit" : "mobile-constellation-node"} />)}
+        </svg>
+      </div>
+      <ul className="relative z-10 mt-4 grid grid-cols-2 gap-4 md:hidden">
         {planets.map((p, i) => (
           <li key={p.id}>
             <Link to={p.to} aria-label={`${p.label} — ${p.hint}. Open chapter`}
