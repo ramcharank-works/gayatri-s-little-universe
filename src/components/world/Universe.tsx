@@ -28,7 +28,8 @@ export function Universe() {
   });
   return (
     <section id="universe" aria-labelledby="universe-title" data-galaxy-stage={stage} className="relative mx-auto max-w-6xl scroll-mt-16 overflow-hidden px-5 py-24">
-      <div className={`living-galaxy-atmosphere galaxy-stage-${stage}`} aria-hidden="true" />\n      <h2 id="universe-title" className="relative z-10 text-center font-display text-4xl font-light md:text-5xl">{ui.universe}</h2>
+      <div className={`living-galaxy-atmosphere galaxy-stage-${stage}`} aria-hidden="true" />
+      <h2 id="universe-title" className="relative z-10 text-center font-display text-4xl font-light md:text-5xl">{ui.universe}</h2>
       <div className="relative z-10 mx-auto mt-6 max-w-xl rounded-2xl border border-lilac/20 bg-card/50 p-4 text-center backdrop-blur-sm">
         <div className="flex items-center justify-center gap-2 text-xs tracking-[0.25em] text-lilac uppercase">
           <span aria-hidden>✧</span> Universe passport <span aria-hidden>✧</span>
