@@ -63,7 +63,7 @@ export function Universe() {
         {[0.42, 0.72, 1].map((s) => (
           <div key={s} aria-hidden className="absolute top-1/2 left-1/2 rounded-full border border-border" style={{ width: `${s * 100}%`, height: `${s * 100}%`, transform: "translate(-50%,-50%)" }} />
         ))}
-        <svg className="constellation-network absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" aria-hidden="true">
+        <svg className="constellation-network absolute inset-0 z-0 h-full w-full overflow-visible" viewBox="0 0 100 100" aria-hidden="true">
           {orbitPoints.map((point, index) => {
             const next = orbitPoints[(index + 1) % orbitPoints.length];
             const connected = visited.includes(point.to) && visited.includes(next.to);
@@ -73,9 +73,9 @@ export function Universe() {
             <line key={`spoke-${point.to}`} x1="50" y1="50" x2={point.x} y2={point.y} className="constellation-spoke" />
           ) : null)}
         </svg>
-        <div className="absolute top-1/2 left-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-foreground via-lilac to-glow core-star glow" aria-hidden>
+        <div className="absolute top-1/2 left-1/2 z-10 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-foreground via-lilac to-glow core-star glow" aria-hidden>
         </div>
-        <p aria-live="polite" className="pointer-events-none absolute top-1/2 left-1/2 mt-20 w-48 -translate-x-1/2 text-center font-display text-lg text-lilac">
+        <p aria-live="polite" className="pointer-events-none absolute top-1/2 left-1/2 z-10 mt-20 w-48 -translate-x-1/2 text-center font-display text-lg text-lilac">
           {current ? current.hint : ""}
         </p>
         <ul>
@@ -84,7 +84,7 @@ export function Universe() {
             const dur = i % 2 === 0 ? 70 : 100;
             const angle = (360 / planets.length) * i;
             return (
-              <li key={p.id} className="orbit-ring pointer-events-none absolute inset-0" style={{ ["--dur" as string]: `${dur}s`, rotate: `${angle}deg` }}>
+              <li key={p.id} className="orbit-ring pointer-events-none absolute inset-0 z-10" style={{ ["--dur" as string]: `${dur}s`, rotate: `${angle}deg` }}>
                 <div className="absolute left-1/2" style={{ top: `${50 - radius}%`, transform: "translate(-50%,-50%)" }}>
                   <div className="orbit-counter" style={{ ["--dur" as string]: `${dur}s` }}>
                     <div style={{ rotate: `${-angle}deg` }}>
