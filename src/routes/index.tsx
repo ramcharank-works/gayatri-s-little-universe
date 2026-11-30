@@ -10,6 +10,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "A cinematic, personal appreciation space made for Gayatri." },
       { property: "og:title", content: "Her World 2.0 — Gayatri" },
       { property: "og:description", content: "Every person has a world of their own. Here's a little corner dedicated to yours." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

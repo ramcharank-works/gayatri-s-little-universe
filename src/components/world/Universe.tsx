@@ -72,6 +72,7 @@ export function Universe() {
         <svg className="constellation-network absolute inset-0 z-0 h-full w-full overflow-visible" viewBox="0 0 100 100" aria-hidden="true">
           {orbitPoints.map((point, index) => {
             const next = orbitPoints[(index + 1) % orbitPoints.length];
+            if (!next) return null;
             const connected = visited.includes(point.to) && visited.includes(next.to);
             return <line key={`edge-${point.to}`} x1={point.x} y1={point.y} x2={next.x} y2={next.y} className={connected ? "constellation-line is-connected" : "constellation-line"} style={{ animationDelay: `${index * 160}ms` }} />;
           })}
@@ -115,6 +116,7 @@ export function Universe() {
         <svg viewBox="0 0 300 92" className="h-auto w-full overflow-visible">
           {mobilePoints.slice(0, -1).map((point, index) => {
             const next = mobilePoints[index + 1];
+            if (!next) return null;
             const connected = visited.includes(point.to) && visited.includes(next.to);
             return <line key={`mobile-edge-${point.to}`} x1={point.x} y1={point.y} x2={next.x} y2={next.y} className={connected ? "mobile-constellation-line is-connected" : "mobile-constellation-line"} />;
           })}

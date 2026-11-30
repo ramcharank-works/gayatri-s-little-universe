@@ -6,6 +6,10 @@ export const Route = createFileRoute("/personalize")({
     meta: [
       { title: "Personalize Her World — Guide" },
       { name: "description", content: "A practical guide to editing the words, photos and chapters in Her World 2.0." },
+      { property: "og:title", content: "Personalize Her World — Guide" },
+      { property: "og:description", content: "A practical guide to editing the words, photos and chapters in Her World 2.0." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Guide,
