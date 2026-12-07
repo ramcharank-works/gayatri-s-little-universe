@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 - All editable copy lives in src/content chapter files and is re-exported from src/content/index.ts; world.ts is a compatibility entry so there remains a single content source.
 - Derive menus, planets, home previews and previous/next navigation from the typed chapter registry; visibility must consistently exclude hidden chapters.
-- Motion preferences live in a shared browser context and use localStorage only for the device setting; personal content and play inputs are never persisted.
+- Motion preferences and locally edited personal content use browser-local persistence only; never sync personal edits or play inputs to a shared service.
 - Use Radix dialogs for viewers and menus so focus containment, Escape and focus restoration stay consistent.
+- Runtime edits are held in a shared React content provider seeded from the chapter files, so saved-in-session changes update every chapter without mutating canonical copy.
